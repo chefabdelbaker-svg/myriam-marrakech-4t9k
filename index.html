@@ -847,9 +847,28 @@ V.dec=function(){
   var c=S.dec[d.id];
   return '<div class="pan" style="margin-bottom:12px"><h5>'+d.t+' '+(c!=null?pillc('ok','Enregistrée'):pillc('wa','À choisir'))+'</h5><p class="erpsub" style="margin:0 0 8px">'+d.q+'</p><div class="opts'+(d.id=='plan'||d.id=='sty'||d.id=='logo'?' p4':'')+'">'+d.o.map(function(o,i){return '<button class="opt'+(c===i?' on':'')+'" data-act="dec" data-d="'+d.id+'" data-o="'+i+'">'+tile(d.id,i)+'<span>'+'ABCD'.charAt(i)+' · '+o+'</span></button>'}).join('')+'</div>'+(c!=null&&d.id!='mat'?'<figure class="pvw">'+tile(d.id,c).replace('class="ptl','class="pbig ptl')+'<figcaption>'+d.o[c]+'</figcaption></figure>':'')+'</div>'}).join('');
 };
+var PRE0=[
+['A','À demander au propriétaire, avant tout acompte'],
+['Permis d\'habiter ou certificat de conformité','Immeuble récent : sans ce papier, la licence d\'exploitation peut être bloquée'],
+['Plans autorisés montrant ce lot comme commercial','Avec la mezzanine, si elle y figure : sinon elle peut être refusée'],
+['Titre foncier ou certificat de propriété, plan cadastral','Surface exacte à comparer avec les 121 m² affichés'],
+['Règlement de copropriété, syndic, quitus de charges','La restauration est-elle autorisée ? Pas d\'impayés hérités'],
+['Accord écrit du syndic','Gaine d\'extraction, groupes de froid, enseigne et terrasse'],
+['Électricité : puissance disponible en kVA, triphasé','Le local est livré brut : où arrive le compteur ?'],
+['Eau : arrivée, pression, compteur, évacuation','Place d\'un bac à graisses et d\'un adoucisseur'],
+['Hauteur sous plafond, charge du plancher, escalier de la mezzanine','Fours, marbres, chambres froides et accès du public'],
+['Gaine d\'extraction ou accès au toit','Plan B : hotte à filtre charbon, à faire valider par la commune'],
+['Terrasse de 25 m² : privée ou domaine public ?','Autorisation de la commune et redevance éventuelle'],
+['État du local à la remise des clés et travaux à la charge de chacun','Livré en béton brut : qui paie le raccordement et les réseaux ?'],
+['B','Avant de signer le bail'],
+['Relevé de mesures par un architecte','Comparé aux plans du propriétaire'],
+['Avis de la Protection civile et de la commune','Sur le plan d\'implantation, avant la signature'],
+['Bail commercial avec conditions suspensives','Activité large, franchise de loyer pendant les travaux, droit d\'enseigne et de gaine']
+];
+function pre0(){var k=0,n=0,t=0,h='';PRE0.forEach(function(d,i){if(d[0].length==1){h+='<h5 style="margin:14px 0 8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#8c3b2e">'+d[1]+'</h5>';return}t++;var ok=S.dl['p'+i];if(ok)n++;h+='<div class="pan dlr"><div><b>'+d[0]+'</b><small>'+d[1]+'</small></div>'+(ok?pillc('ok','Fait'):'<button class="btn" data-act="dl" data-i="p'+i+'">C\'est fait</button>')+'</div>'});return '<div class="pan" style="margin-bottom:14px"><h5>Avant de louer le local <small>('+n+' sur '+t+')</small></h5><p class="erpsub" style="margin:6px 0 4px">Ces points sont à confirmer auprès de la commune, de la Protection civile et d\'un juriste local.</p></div>'+h+'<h5 style="margin:18px 0 8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#8c3b2e">Ensuite, pour le projet</h5>'}
 V.docs=function(){
  var n=DOCL.filter(function(d,i){return dlOk(i)}).length;
- return '<p class="erpsub">Ce que j\'attends de vous, avec la semaine à laquelle j\'en ai besoin. Touchez « Déposer » pour envoyer un fichier : '+n+' sur '+DOCL.length+' déjà reçus.</p>'+DOCL.map(function(d,i){var ok=dlOk(i),late=!ok&&d[2]<=6;
+ return pre0()+'<p class="erpsub">Ce que j\'attends de vous, avec la semaine à laquelle j\'en ai besoin. Touchez « Déposer » pour envoyer un fichier : '+n+' sur '+DOCL.length+' déjà reçus.</p>'+DOCL.map(function(d,i){var ok=dlOk(i),late=!ok&&d[2]<=6;
   return '<div class="pan dlr'+(late?' lt':'')+'"><div><b>'+d[0]+'</b><small>'+d[1]+'</small><em>Pour la semaine '+d[2]+'</em></div>'+(ok?pillc('ok','Reçu'):'<button class="btn" data-act="'+(d[4]=='file'?'file':'dl')+'" data-i="'+i+'">Déposer</button>')+'</div>'}).join('');
 };
 V.cam=function(){

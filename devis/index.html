@@ -14,6 +14,8 @@ h1{font:600 clamp(30px,8vw,44px)/1.08 'Cormorant Garamond',Georgia,serif;margin:
 h2{font:600 25px/1.2 'Cormorant Garamond',Georgia,serif;margin:34px 0 6px}
 .lead{color:var(--mu);margin:0 0 20px}
 .sub{color:var(--mu);font-size:14px;margin:0 0 12px}
+.intro{font:500 clamp(19px,5vw,22px)/1.45 'Cormorant Garamond',Georgia,serif;border-left:3px solid var(--go);padding:2px 0 2px 14px;margin:0 0 22px}
+.intro p{margin:0 0 10px}.intro p:last-child{margin:0}
 .card{background:var(--wh);border:1px solid var(--li);border-radius:14px;padding:16px 16px;margin:0 0 14px}
 .tot{background:var(--ch);color:var(--wh);border-radius:14px;padding:20px 18px;margin:0 0 14px}
 .tot .a{font:600 clamp(40px,12vw,56px)/1 'Cormorant Garamond',Georgia,serif;color:#fff}
@@ -28,9 +30,16 @@ td small{display:block;color:var(--mu);font-size:13px;font-weight:400}
 tr.t td{font-weight:600;border-bottom:0}
 tr.d td{color:var(--rd)}
 tr.n td{font:600 22px 'Cormorant Garamond',Georgia,serif;border-top:2px solid var(--ch);border-bottom:0;padding-top:12px}
-.opt{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--li);font-size:14.5px}
-.opt:last-child{border-bottom:0}.opt b{font-weight:600;display:block}.opt span{color:var(--mu);font-size:13px;display:block}
+.ph{padding:13px 0;border-bottom:1px solid var(--li)}.ph:last-child{border-bottom:0;padding-bottom:0}.ph:first-child{padding-top:0}
+.ph .h{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15px}
+.ph .h em{font-style:normal;white-space:nowrap}
+.ph .d{font-size:13px;color:var(--mu);margin:1px 0 6px}
+.ph ul{font-size:14px;padding-left:18px}.ph li{margin:0 0 3px}
+.opt{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--li);font-size:14.5px}
+.opt:first-child{padding-top:0}.opt:last-child{border-bottom:0;padding-bottom:0}.opt b{font-weight:600;display:block}.opt span{color:var(--mu);font-size:13px;display:block}
 .opt em{font-style:normal;font-weight:500;white-space:nowrap;text-align:right}
+details{margin-top:8px}summary{cursor:pointer;color:var(--go);font-size:13px;font-weight:600}
+details ul{margin-top:8px;font-size:13.5px;color:var(--ch)}
 .note{font-size:13.5px;color:var(--mu);margin:8px 0 0}
 .g{position:relative;padding-top:34px}
 .rw{position:relative;margin:0 0 12px}
@@ -38,13 +47,12 @@ tr.n td{font:600 22px 'Cormorant Garamond',Georgia,serif;border-top:2px solid va
 .hd span:last-child{color:var(--mu);white-space:nowrap}
 .tk{position:relative;height:12px;background:#E6E0D3;border-radius:3px}
 .br{position:absolute;top:0;height:12px;border-radius:3px}
+.br.o{background:repeating-linear-gradient(45deg,#B9915D,#B9915D 3px,#E6E0D3 3px,#E6E0D3 6px)!important}
 .mk{position:absolute;top:-3px;transform:translateX(-50%);height:18px;min-width:18px;padding:0 5px;border-radius:9px;color:#fff;font-size:12px;font-weight:600;line-height:22px;text-align:center;border:1.5px solid var(--wh)}
 .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mu);margin-top:14px}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .lp{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mu);margin-top:12px}
 .lp b{display:inline-block;min-width:18px;height:16px;padding:0 5px;border-radius:8px;color:#fff;font-weight:600;line-height:20px;text-align:center;margin-right:6px;vertical-align:-1px;font-size:12px}
-.alert{background:#FFF8F6;border:1px solid #F1B5AD;border-radius:14px;padding:14px 16px;margin:16px 0 0;font-size:14.5px}
-.alert b{color:var(--rd)}
 .ok{border:1.5px solid var(--go)}
 .sig{font:600 15px 'Cormorant Garamond',Georgia,serif;letter-spacing:.14em;text-transform:uppercase;margin-top:26px}
 .foot{font-size:12.5px;color:var(--mu);margin-top:6px}
@@ -54,8 +62,15 @@ tr.n td{font:600 22px 'Cormorant Garamond',Georgia,serif;border-top:2px solid va
 <h1>Devis d'accompagnement</h1>
 <p class="lead">MYIÀ Pâtisserie · Marrakech<br>Pour Myriam · Riyad, le 3 décembre 2026 · Valable jusqu'au 7 décembre 2026</p>
 
-<div class="tot"><div class="a">15 000 €<small>net</small></div>
-<p>7 phases, de A à Z, du 4 décembre 2026 à l'ouverture du 1er mai 2027. Cela représente environ 3 000 € par mois sur 5 mois.</p>
+<div class="intro">
+<p>Merci d'avoir choisi les 7 phases.</p>
+<p>Un accompagnement est un investissement, pas une dépense. Il sert à éviter de perdre : un bail mal négocié, des travaux à refaire, des équipements qui ne rentrent pas ou une licence refusée coûtent bien plus cher que ce devis.</p>
+<p>Il sert à gagner du temps : chaque mois de retard, ce sont au moins 3 500 € de loyer sans une vente.</p>
+<p>Et il sert à ouvrir sur de bonnes bases : une équipe formée, des recettes et des procédures prêtes, un budget maîtrisé.</p>
+</div>
+
+<div class="tot"><div class="a">20 000 €<small>net</small></div>
+<p>7 phases, de A à Z, du 4 décembre 2026 à l'ouverture du 1er mai 2027. Cela représente 4 000 € par mois sur 5 mois.</p>
 <p>Montants nets, sans TVA.</p></div>
 
 <h2>Sur quoi repose ce devis</h2>
@@ -69,19 +84,24 @@ tr.n td{font:600 22px 'Cormorant Garamond',Georgia,serif;border-top:2px solid va
 </ul>
 <p class="note">Trois éléments ne dépendent ni de toi ni de moi : le délai de raccordement eau et électricité, les autorisations, et le Ramadan, qui ralentit les chantiers. S'ils prennent du retard, c'est la date d'ouverture qui glisse. Nous en reparlons alors ensemble, y compris la durée de l'accompagnement.</p></div>
 
-<h2>Ce que comprend l'accompagnement</h2>
+<h2>Ce que tu reçois, phase par phase</h2>
+<p class="sub">Chaque phase se termine par un livrable précis, à une date.</p>
+<div class="card">
+<div class="ph"><div class="h"><span>Phase 1 · Cadrage, marché et faisabilité</span><em>4 320 €</em></div><div class="d">Du 4 au 20 décembre</div><ul><li>Étude du marché de Guéliz et de la concurrence proche</li><li>Positionnement, clientèle visée, offre de départ</li><li>Note de faisabilité avec les points de décision</li></ul></div>
+<div class="ph"><div class="h"><span>Phase 2 · Design et identité</span><em>4 320 €</em></div><div class="d">Du 14 décembre au 17 janvier</div><ul><li>Direction artistique et identité du lieu</li><li>Brief complet pour le designer ou l'architecte d'intérieur</li><li>Choix des matières, des couleurs et de l'ambiance</li></ul></div>
+<div class="ph"><div class="h"><span>Phase 3 · Menu, layout et équipements</span><em>5 760 €</em></div><div class="d">Du 14 décembre au 24 janvier</div><ul><li>Menu de départ, pâtisserie et viennoiserie</li><li>Plan du laboratoire et du local, circulation, zones</li><li>Liste des équipements, avec les besoins en électricité et en eau</li></ul></div>
+<div class="ph"><div class="h"><span>Phase 4 · Budget, CAPEX et fournisseurs</span><em>5 040 €</em></div><div class="d">Du 21 décembre au 31 janvier</div><ul><li>Budget d'ouverture détaillé et investissements</li><li>Devis comparés des fournisseurs, carnet de fournisseurs</li><li>Calendrier des commandes</li></ul></div>
+<div class="ph"><div class="h"><span>Phase 5 · Conception et coordination des travaux</span><em>6 480 €</em></div><div class="d">Du 28 décembre au 11 avril</div><ul><li>Dossier de consultation des entreprises</li><li>Comparaison des devis et des plannings</li><li>Points réguliers de suivi du chantier, réception des travaux</li></ul></div>
+<div class="ph"><div class="h"><span>Phase 6 · Production et SOP</span><em>5 040 €</em></div><div class="d">Du 15 février au 18 avril</div><ul><li>Recettes standardisées et chiffrées</li><li>Fiches techniques et procédures de production</li><li>Organisation de la production et du planning</li></ul></div>
+<div class="ph"><div class="h"><span>Phase 7 · Équipe, formation et pré-ouverture</span><em>5 040 €</em></div><div class="d">Du 25 janvier au 1er mai</div><ul><li>Fiches de poste, recrutement, sélection</li><li>Formation de l'équipe sur place, du 12 au 25 avril</li><li>Répétitions de service et soft opening avant l'ouverture</li></ul></div>
+</div>
+
 <div class="card"><table>
-<tr><td>Phase 1 · Cadrage, marché et faisabilité</td><td>2 160 €</td></tr>
-<tr><td>Phase 2 · Design et identité</td><td>2 160 €</td></tr>
-<tr><td>Phase 3 · Menu, layout et équipements</td><td>2 880 €</td></tr>
-<tr><td>Phase 4 · Budget, CAPEX et fournisseurs</td><td>2 520 €</td></tr>
-<tr><td>Phase 5 · Conception et coordination des travaux</td><td>3 240 €</td></tr>
-<tr><td>Phase 6 · Production et SOP</td><td>2 520 €</td></tr>
-<tr><td>Phase 7 · Équipe, formation et pré-ouverture<small>La formation de l'équipe sur place est comprise.</small></td><td>2 520 €</td></tr>
-<tr class="t"><td>Tarif des 7 phases</td><td>18 000 €</td></tr>
-<tr class="d"><td>Remise : toutes les phases ensemble</td><td>− 2 000 €</td></tr>
-<tr class="d"><td>Remise : réseau</td><td>− 1 000 €</td></tr>
-<tr class="n"><td>Total net</td><td>15 000 €</td></tr>
+<tr class="t"><td>Tarif des 7 phases</td><td>36 000 €</td></tr>
+<tr class="d"><td>Remise : toutes les phases ensemble</td><td>− 8 000 €</td></tr>
+<tr class="d"><td>Remise : réseau et confiance</td><td>− 5 000 €</td></tr>
+<tr class="d"><td>Remise : décision avant le 7 décembre</td><td>− 3 000 €</td></tr>
+<tr class="n"><td>Total net</td><td>20 000 €</td></tr>
 </table></div>
 <div class="card"><div class="lb">Aussi compris</div><ul>
 <li>L'accompagnement à distance, avec rigueur, du cadrage à l'ouverture.</li>
@@ -90,12 +110,25 @@ tr.n td{font:600 22px 'Cormorant Garamond',Georgia,serif;border-top:2px solid va
 <li>Ton espace projet, ouvert dès le premier paiement.</li>
 </ul></div>
 
-<h2>Les options que tu as choisies</h2>
-<p class="sub">Elles s'ajoutent au total ci-dessus.</p>
+<h2>Les options</h2>
+<p class="sub">Elles s'ajoutent au total ci-dessus. Tu choisis celles qui te servent.</p>
 <div class="card">
-<div class="opt"><div><b>Suivi pris en charge des prestataires</b><span>Relais, cadrage, livrables finaux. À choisir à la place du pilotage complet.</span></div><em>+ 3 000 €</em></div>
-<div class="opt"><div><b>Pilotage complet, partenaire de A à Z</b><span>Remplace le suivi des prestataires.</span></div><em>+ 5 000 €</em></div>
-<div class="opt"><div><b>Déplacements sur le chantier, aux moments clés</b><span>Trois déplacements (voir les astérisques du calendrier), environ 7 à 10 jours. Vol et hôtel au réel.</span></div><em>500 € par jour<br>≈ 3 500 à 5 000 €</em></div>
+<div class="opt"><div><b>Business plan détaillé et suivi de tes chiffres</b><span>Un business plan complet avec les impôts, les taxes et les charges sur les salaires, et un tableur que tu remplis chaque mois pour suivre tes vrais chiffres.</span>
+<details><summary>Ce qu'il contient</summary><ul>
+<li>Chiffre d'affaires, coût matière et marges, mois par mois la première année, puis sur 3 ans.</li>
+<li>Masse salariale complète : salaires bruts, charges patronales (21,09 % : CNSS, assurance maladie, taxe de formation professionnelle), part salariale (6,74 %) et impôt sur le revenu retenu sur les salaires.</li>
+<li>TVA collectée et déductible, aux taux de 20 % et 10 % selon le type de vente, sur place ou à emporter.</li>
+<li>Impôt sur les sociétés, ou impôt sur le revenu selon la forme juridique choisie.</li>
+<li>Taxes locales : taxe professionnelle et taxe de services communaux.</li>
+<li>Loyer, amortissement des investissements, trésorerie mensuelle, point mort et besoin de trésorerie.</li>
+<li>Un tableau de bord : tu saisis chaque mois tes chiffres réels, il les compare au prévisionnel et affiche les écarts.</li>
+<li>Une séance de prise en main en visio.</li></ul>
+<p class="note">Taux de 2026, à confirmer avec ton expert-comptable, notamment pour la forme juridique et le régime de TVA.</p></details></div><em>+ 3 500 €</em></div>
+<div class="opt"><div><b>Suivi après l'ouverture, sur 90 jours</b><span>Une revue à J+30 (31 mai), J+60 (30 juin) et J+90 (30 juillet). Ventes réelles comparées au business plan, mix produits, coût matière et pertes, marges, masse salariale, ajustements de menu et plan d'action chiffré.</span></div><em>+ 4 000 €</em></div>
+<div class="opt"><div><b>Suivi après l'ouverture, J+30 seulement</b><span>La première revue du premier mois, avec les ajustements immédiats.</span></div><em>+ 1 500 €</em></div>
+<div class="opt"><div><b>Suivi pris en charge des prestataires</b><span>Relais, cadrage, livrables finaux. À choisir à la place du pilotage complet.</span></div><em>+ 4 000 €</em></div>
+<div class="opt"><div><b>Pilotage complet, partenaire de A à Z</b><span>Remplace le suivi des prestataires.</span></div><em>+ 7 000 €</em></div>
+<div class="opt"><div><b>Déplacements sur le chantier, aux moments clés</b><span>Trois déplacements (voir les astérisques du calendrier), environ 7 à 10 jours. Vol et hôtel au réel.</span></div><em>700 € par jour<br>≈ 4 900 à 7 000 €</em></div>
 <div class="opt"><div><b>Architecte : relevé de mesures et comparaison avec les plans du bailleur</b><span>Facturé directement par l'architecte.</span></div><em>Coût réel</em></div>
 <div class="opt"><div><b>Maison, la plateforme opérationnelle NAYISSORIA</b><span>Abonnement à partir de l'ouverture.</span></div><em>80 € par mois</em></div>
 </div>
@@ -103,9 +136,9 @@ tr.n td{font:600 22px 'Cormorant Garamond',Georgia,serif;border-top:2px solid va
 
 <h2>Paiement</h2>
 <div class="card"><table>
-<tr><td>À l'acceptation du devis<small>30 %. Ouvre ton espace projet.</small></td><td>4 500 €</td></tr>
-<tr><td>À la validation de la phase 3<small>40 %</small></td><td>6 000 €</td></tr>
-<tr><td>À la validation de la phase 6<small>30 %</small></td><td>4 500 €</td></tr>
+<tr><td>À l'acceptation du devis<small>30 %. Ouvre ton espace projet.</small></td><td>6 000 €</td></tr>
+<tr><td>À la validation de la phase 3<small>40 %</small></td><td>8 000 €</td></tr>
+<tr><td>À la validation de la phase 6<small>30 %</small></td><td>6 000 €</td></tr>
 </table>
 <p class="note">Les options sont facturées au moment où elles se déclenchent. Les coordonnées de paiement te sont envoyées à l'acceptation.</p></div>
 
@@ -121,8 +154,10 @@ tr.n td{font:600 22px 'Cormorant Garamond',Georgia,serif;border-top:2px solid va
 <span><i style="background:var(--go)"></i>Chantier, équipements</span>
 <span><i style="background:var(--sg)"></i>Équipe</span>
 <span><i style="background:var(--gr)"></i>Administratif, légal</span>
+<span><i style="background:repeating-linear-gradient(45deg,#B9915D,#B9915D 2px,#E6E0D3 2px,#E6E0D3 4px)"></i>Option</span>
 <span><i style="background:#F0E3C8;border:1px solid #E2CFA3"></i>Ramadan (environ)</span>
-</div></div>
+</div>
+<p class="note">Après l'ouverture : revues à J+30 (31 mai), J+60 (30 juin) et J+90 (30 juillet) si tu prends le suivi.</p></div>
 <div class="card"><div class="lb">À surveiller</div><ul>
 <li><b>Raccordements eau et électricité :</b> le délai n'est pas publié. La demande part dès la signature du bail. C'est le point qui peut décaler l'ouverture.</li>
 <li><b>Ramadan, environ du 8 février au 9 mars :</b> les chantiers et les livraisons ralentissent, et l'Aïd arrête tout quelques jours. Douze semaines de travaux sont prévues pour l'absorber.</li>
@@ -131,7 +166,7 @@ tr.n td{font:600 22px 'Cormorant Garamond',Georgia,serif;border-top:2px solid va
 <p class="note">Dates du Ramadan et des Aïds à confirmer. Les délais administratifs sont à confirmer auprès de la commune et de la Protection civile.</p></div>
 
 <h2>Pour accepter</h2>
-<div class="card ok"><p style="margin:0">Réponds-moi par écrit « Bon pour accord », en précisant ton choix entre le suivi des prestataires et le pilotage complet. L'accompagnement démarre à ton accord. Ton espace projet s'ouvre au premier paiement.</p></div>
+<div class="card ok"><p style="margin:0">Réponds-moi par écrit « Bon pour accord », en précisant tes options : le suivi des prestataires ou le pilotage complet, le business plan, le suivi après l'ouverture et les déplacements. L'accompagnement démarre à ton accord. Ton espace projet s'ouvre au premier paiement.</p></div>
 
 <div class="sig">NAYISSORIA ADVISORY · Abdelhafid Arbi</div>
 <div class="foot">Riyad, Arabie saoudite · Document confidentiel, établi pour MYIÀ Pâtisserie.</div>
@@ -146,6 +181,7 @@ var R=[
 ['Ph.1 Cadrage, faisabilité',1,2,'#171C1A',null,'4 → 20 déc.'],
 ['Ph.2 Design, identité',2,6,'#171C1A'],
 ['Ph.3 Menu, layout, équipements',2,7,'#171C1A'],
+['Business plan, suivi chiffres (option)',2,8,'#B9915D',null,null,1],
 ['Ph.4 Budget, CAPEX, fournisseurs',3,8,'#171C1A'],
 ['Raccordements eau, électricité',2,16,'#a9a39a'],
 ['Ph.5 Plans, devis, suivi chantier',4,18,'#171C1A'],
@@ -172,7 +208,7 @@ var mk='';
 var c=m[2]==='L'?(m[0]-1)*7*100/T:((m[0]-1)*7+3.5)*100/T;
 mk+='<div class="mk" style="left:'+c+'%;'+(m[2]==='L'?'transform:translateX(-115%);':'')+'background:'+(m[1]===2?'#8c3b2e':'#171C1A')+'">'+(m[1]===2?'**':'*')+'</div>';
 });
-h+='<div class="rw"><div class="hd"><span>'+r[0]+'</span><span>'+dt+'</span></div><div class="tk"><div class="br" style="left:'+l+'%;width:'+w+'%;background:'+r[3]+'"></div>'+mk+'<div style="position:absolute;left:'+(145*100/T)+'%;top:-4px;height:20px;border-left:1.5px dashed #8c3b2e"></div></div></div>';
+h+='<div class="rw"><div class="hd"><span>'+r[0]+'</span><span>'+dt+'</span></div><div class="tk"><div class="br'+(r[6]?' o':'')+'" style="left:'+l+'%;width:'+w+'%;background:'+r[3]+'"></div>'+mk+'<div style="position:absolute;left:'+(145*100/T)+'%;top:-4px;height:20px;border-left:1.5px dashed #8c3b2e"></div></div></div>';
 });
 document.getElementById('g').innerHTML=h;
 </script>

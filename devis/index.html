@@ -42,6 +42,30 @@ tr.n td{font:600 22px 'Cormorant Garamond',Georgia,serif;border-top:2px solid va
 details{margin-top:8px}summary{cursor:pointer;color:var(--go);font-size:13px;font-weight:600}
 details ul{margin-top:8px;font-size:13.5px;color:var(--ch)}
 .note{font-size:13.5px;color:var(--mu);margin:8px 0 0}
+.gb{background:var(--st);border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:14px;position:sticky;top:0;z-index:5}
+.gb small{display:block;color:var(--mu);font-size:12.5px;margin-top:3px}
+.gb.bad{background:#F6E4DE}
+.rdt{color:#8c3b2e;font-weight:600}
+.gp{margin-top:16px;border-top:1px solid var(--li);padding-top:12px}
+.gpt{font-size:14px;margin-bottom:8px}
+.gpr{display:flex;flex-direction:column;gap:8px}
+.gpr label{font-size:13px;color:var(--mu);display:flex;align-items:center;gap:8px}
+.gpr input{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--li);border-radius:8px;background:var(--wh);color:var(--ch)}
+.gpb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gpb>span{font-size:13px;color:var(--mu);min-width:62px}
+.gbt{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--li);border-radius:8px;background:var(--wh);color:var(--ch);cursor:pointer}
+.gbt:hover{border-color:var(--go)}
+.gbt.rs{border-color:#8c3b2e;color:#8c3b2e}
+.rw{cursor:pointer}
+.rw.sel .hd span:first-child{font-weight:600}
+.rw.sel{box-shadow:-6px 0 0 -3px var(--go)}
+.dl{font-style:normal;color:#8c3b2e;font-weight:600;font-size:12px}
+.dl.ok{color:#5f7a6c}
+.gh{position:absolute;top:0;height:12px;border:1px dashed #8c3b2e;border-radius:3px;box-sizing:border-box}
+.br{cursor:grab;touch-action:pan-y;min-width:6px}
+.br::after{content:'';position:absolute;left:0;right:0;top:-9px;bottom:-9px}
+.br.lt{outline:1.5px solid #8c3b2e;outline-offset:1px}
+.mk{pointer-events:none}
 .g{position:relative;padding-top:34px}
 .rw{position:relative;margin:0 0 12px}
 .hd{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;line-height:1.3;margin-bottom:3px}
@@ -90,8 +114,8 @@ table.cmp{font-size:13.5px;table-layout:fixed}table.cmp td:first-child{width:34%
 <p class="note">Trois éléments ne dépendent ni de toi ni de moi : le délai de raccordement eau et électricité, les autorisations, et le Ramadan, qui ralentit les chantiers. S'ils prennent du retard, c'est la date d'ouverture qui glisse. Nous en reparlons alors ensemble, y compris la durée de l'accompagnement.</p></div>
 
 <h2>Le calendrier, à rebours depuis le 1er mai</h2>
-<p class="sub">Pour ouvrir le 1er mai, nous avons compté à l'envers, de l'ouverture jusqu'à aujourd'hui. Cela donne, pour chaque étape, une date de départ au plus tard : la formation de l'équipe du 12 au 25 avril, la livraison des équipements fin mars, douze semaines de travaux Ramadan compris, les plans et les devis avant le 18 janvier, le bail signé le 15 décembre. Si une étape démarre plus tard que sa date, l'ouverture glisse d'autant. Semaine 1 = 7 décembre 2026.</p>
-<div class="card"><div class="g" id="g"></div>
+<p class="sub">Pour ouvrir le 1er mai, nous avons compté à l'envers, de l'ouverture jusqu'à aujourd'hui. Cela donne, pour chaque étape, une date de départ au plus tard : la formation de l'équipe du 12 au 25 avril, la livraison des équipements fin mars, douze semaines de travaux Ramadan compris, les plans et les devis avant le 18 janvier, le bail signé le 15 décembre. Si une étape démarre plus tard que sa date, l'ouverture glisse d'autant. Semaine 1 = 7 décembre 2026. Tu peux décaler n'importe quelle étape pour voir l'effet sur l'ouverture.</p>
+<div class="card"><div class="gb" id="gb"></div><div class="g" id="g"></div><div class="gp" id="gp"></div>
 <div class="lp">
 <span><b style="background:var(--ch)">*</b>Ma présence sur place est utile : un moment clé que je valide moi-même.</span>
 <span><b style="background:var(--rd)">**</b>Ma présence ou celle de mon représentant : formation de l'équipe et ouverture.</span>
@@ -250,46 +274,120 @@ table.cmp{font-size:13.5px;table-layout:fixed}table.cmp td:first-child{width:34%
 <div class="foot">Riyad, Arabie saoudite · Document confidentiel, établi pour MYIÀ Pâtisserie.</div>
 </div>
 <script>
-var B=new Date(2026,11,7),T=147;
-var M=['janv.','févr.','mars','avr.','mai'];
+var B=new Date(2026,11,7),TG=145;
 var MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-function d(w,off){var x=new Date(B.getTime());x.setDate(x.getDate()+(w-1)*7+off);return x.getDate()+' '+MO[x.getMonth()]}
+var ML=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function dt(n){var x=new Date(B.getTime());x.setDate(x.getDate()+n);return x}
+function fd(n){var x=dt(n);return x.getDate()+' '+MO[x.getMonth()]}
+function fl(n){var x=dt(n);return (x.getDate()===1?'1er':x.getDate())+' '+ML[x.getMonth()]+' '+x.getFullYear()}
+function iso(n){var x=dt(n),m=x.getMonth()+1,d=x.getDate();return x.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(d<10?'0':'')+d}
 var R=[
-['Bail signé',2,2,'#a9a39a',null,'au plus tard 15 déc.'],
-['Ph.1 Cadrage, faisabilité',1,2,'#171C1A',null,'7 → 20 déc.'],
-['Ph.2 Design, identité',2,6,'#171C1A'],
-['Ph.3 Menu, layout, équipements',2,5,'#171C1A'],
-['Design d\'intérieur (option)',2,4,'#B9915D',null,null,1],
-['Business plan, suivi chiffres (option)',2,8,'#B9915D',null,null,1],
-['Ph.4 Budget, CAPEX, fournisseurs',3,6,'#171C1A'],
-['Raccordements eau, électricité',2,16,'#a9a39a'],
-['Ph.5 Plans, devis, suivi chantier',4,18,'#171C1A'],
-['Licences, commune, Protection civile',2,19,'#a9a39a'],
-['Travaux (mezzanine, escalier)',7,18,'#B9915D',[[7,1],[12,1]]],
-['Équipements : commande, livraison',7,16,'#B9915D'],
-['Fiches de poste',8,12,'#5f7a6c'],
-['Recrutement de l\'équipe (option)',13,17,'#5f7a6c',null,null,1],
-['Enseigne et packaging',10,17,'#B9915D'],
-['Ph.6 Production, SOP',11,19,'#171C1A'],
-['Installation, essais, mise en service',17,19,'#B9915D',[[18,1]]],
-['Ph.7 Formation sur place',19,20,'#5f7a6c',[[19,2,'L']]],
-['Soft opening puis ouverture 1er mai',21,21,'#8c3b2e',[[21,2,'L']],'26 avr. → 1er mai']
+{id:'a',l:'Bail signé',s:8,e:9,c:'#a9a39a',dep:[],tx:1},
+{id:'p1',l:'Ph.1 Cadrage, faisabilité',s:0,e:14,c:'#171C1A'},
+{id:'p2',l:'Ph.2 Design, identité',s:7,e:42,c:'#171C1A'},
+{id:'p3',l:'Ph.3 Menu, layout, équipements',s:7,e:35,c:'#171C1A',dep:[['a',-2]]},
+{id:'di',l:'Design d\'intérieur (option)',s:7,e:28,c:'#B9915D',o:1,dep:[['a',-2]]},
+{id:'bp',l:'Business plan, suivi chiffres (option)',s:7,e:56,c:'#B9915D',o:1},
+{id:'p4',l:'Ph.4 Budget, CAPEX, fournisseurs',s:14,e:42,c:'#171C1A',dep:[['p3',-21]]},
+{id:'ra',l:'Raccordements eau, électricité',s:7,e:112,c:'#a9a39a'},
+{id:'p5',l:'Ph.5 Plans, devis, suivi chantier',s:21,e:126,c:'#171C1A',dep:[['p3',-14]],ed:[['tr',0]]},
+{id:'li',l:'Licences, commune, Protection civile',s:7,e:133,c:'#a9a39a'},
+{id:'tr',l:'Travaux (mezzanine, escalier)',s:42,e:126,c:'#B9915D',dep:[['p4',0]],mk:[[3.5,1],[38.5,1]]},
+{id:'eq',l:'Équipements : commande, livraison',s:42,e:112,c:'#B9915D',dep:[['p4',0]]},
+{id:'fp',l:'Fiches de poste',s:49,e:84,c:'#5f7a6c',dep:[['p3',14]]},
+{id:'rc',l:'Recrutement de l\'équipe (option)',s:84,e:119,c:'#5f7a6c',o:1,dep:[['fp',0]]},
+{id:'en',l:'Enseigne et packaging',s:63,e:119,c:'#B9915D',dep:[['p2',21]]},
+{id:'p6',l:'Ph.6 Production, SOP',s:70,e:133,c:'#171C1A',dep:[['p4',28]]},
+{id:'in',l:'Installation, essais, mise en service',s:112,e:133,c:'#B9915D',dep:[['ra',0],['eq',0],['tr',-14]],ed:[['tr',7]],mk:[[10.5,1]]},
+{id:'fo',l:'Ph.7 Formation sur place',s:126,e:140,c:'#5f7a6c',dep:[['tr',0],['rc',7],['p6',-7],['in',-7]],mk:[[0,2,'L']]},
+{id:'so',l:'Soft opening puis ouverture 1er mai',s:140,e:146,c:'#8c3b2e',dep:[['fo',0],['in',0],['li',0],['en',14]],mk:[[0,2,'L']]}
 ];
+var NM={};R.forEach(function(r){NM[r.id]=r.l});
+var st={};function rs(){R.forEach(function(r){st[r.id]={sh:0,du:0}})}rs();
+var sel='a',Tn=147,E={};
+function compute(){
+E={};R.forEach(function(r){E[r.id]={s:r.s+st[r.id].sh,e:0,by:''}});
+for(var it=0;it<60;it++){var ch=false;
+R.forEach(function(r){var x=E[r.id],s=r.s+st[r.id].sh,by='';
+(r.dep||[]).forEach(function(d){var v=E[d[0]].e+d[1];if(v>s){s=v;by=d[0]}});
+var e=s+(r.e-r.s)+st[r.id].du;
+(r.ed||[]).forEach(function(d){var v=E[d[0]].e+d[1];if(v>e)e=v});
+if(e<s+1)e=s+1;
+if(s!==x.s||e!==x.e)ch=true;
+x.s=s;x.e=e;x.by=by});
+if(!ch)break}}
+function base(id){for(var i=0;i<R.length;i++)if(R[i].id===id)return R[i]}
+function setStart(id,s){var r=base(id);var sh=s-r.s;if(sh<-r.s)sh=-r.s;st[id].sh=sh}
+function addDu(id,n){var r=base(id);var d=st[id].du+n;if((r.e-r.s)+d<1)d=1-(r.e-r.s);st[id].du=d}
+function render(){
+compute();
+var mx=0;R.forEach(function(r){if(E[r.id].e>mx)mx=E[r.id].e});
+Tn=Math.max(147,mx+3);
 var h='';
-h+='<div style="position:absolute;left:'+(63*100/T)+'%;width:'+(35*100/T)+'%;top:34px;bottom:0;background:#F0E3C8;opacity:.7;border-radius:3px"></div>';
+h+='<div style="position:absolute;left:'+(63*100/Tn)+'%;width:'+(35*100/Tn)+'%;top:34px;bottom:0;background:#F0E3C8;opacity:.7;border-radius:3px"></div>';
 var ax='<div style="position:absolute;top:0;left:0;right:0;height:22px;font-size:12.5px;color:#6c6a63"><span style="position:absolute;left:0">déc.</span>';
-[[2027,0,1],[2027,1,1],[2027,2,1],[2027,3,1],[2027,4,1]].forEach(function(m){var p=Math.round((new Date(m[0],m[1],m[2])-B)/864e5)*100/T;ax+='<span style="position:absolute;'+(m[1]===4?'right:0;border-right:1px solid #8c3b2e;padding-right:3px;color:#8c3b2e':'left:'+p+'%;border-left:1px solid #cfc8b8;padding-left:3px')+';height:16px">'+M[m[1]]+'</span>'});
+for(var mi=0;mi<12;mi++){var p=Math.round((new Date(2027,mi,1)-B)/864e5);if(p>=Tn)break;
+ax+='<span style="position:absolute;left:'+(p*100/Tn)+'%;border-left:1px solid '+(mi===4?'#8c3b2e':'#cfc8b8')+';padding-left:3px;height:16px;'+(mi===4?'color:#8c3b2e':'')+'">'+MO[mi]+'</span>'}
 h+=ax+'</div>';
+var nmv=0;
 R.forEach(function(r){
-var l=(r[1]-1)*7*100/T,w=(r[2]-r[1]+1)*7*100/T;
-var dt=r[5]||(d(r[1],0)+' → '+d(r[2],6));
+var x=E[r.id],l=x.s*100/Tn,w=(x.e-x.s)*100/Tn;
+var moved=(x.s!==r.s||x.e!==r.e);if(moved)nmv++;
+var late=(x.e>r.e);
+var dl=x.e-r.e,tag='';
+if(dl>0)tag=' <em class="dl">+'+dl+' j</em>';else if(dl<0)tag=' <em class="dl ok">'+dl+' j</em>';
+var last=x.e-1;
+var txt=(x.e-x.s<=1)?fd(x.s):(fd(x.s)+' → '+fd(last));
+if(r.id==='a'&&!moved)txt='au plus tard 15 déc.';
 var mk='';
-(r[4]||[]).forEach(function(m){
-var c=m[2]==='L'?(m[0]-1)*7*100/T:((m[0]-1)*7+3.5)*100/T;
-mk+='<div class="mk" style="left:'+c+'%;'+(m[2]==='L'?'transform:translateX(-115%);':'')+'background:'+(m[1]===2?'#8c3b2e':'#171C1A')+'">'+(m[1]===2?'**':'*')+'</div>';
-});
-h+='<div class="rw"><div class="hd"><span>'+r[0]+'</span><span>'+dt+'</span></div><div class="tk"><div class="br'+(r[6]?' o':'')+'" style="left:'+l+'%;width:'+w+'%;background:'+r[3]+'"></div>'+mk+'<div style="position:absolute;left:'+(145*100/T)+'%;top:-4px;height:20px;border-left:1.5px dashed #8c3b2e"></div></div></div>';
-});
+(r.mk||[]).forEach(function(m){
+var c=m[2]==='L'?x.s*100/Tn:(x.s+m[0])*100/Tn;
+mk+='<div class="mk" style="left:'+c+'%;'+(m[2]==='L'?'transform:translateX(-115%);':'')+'background:'+(m[1]===2?'#8c3b2e':'#171C1A')+'">'+(m[1]===2?'**':'*')+'</div>'});
+var gh=moved?'<div class="gh" style="left:'+(r.s*100/Tn)+'%;width:'+((r.e-r.s)*100/Tn)+'%"></div>':'';
+h+='<div class="rw'+(sel===r.id?' sel':'')+'" data-id="'+r.id+'"><div class="hd"><span>'+r.l+tag+'</span><span>'+txt+'</span></div><div class="tk">'+gh+'<div class="br'+(r.o?' o':'')+(late?' lt':'')+'" data-id="'+r.id+'" style="left:'+l+'%;width:'+w+'%;background:'+r.c+'"></div>'+mk+'<div style="position:absolute;left:'+(TG*100/Tn)+'%;top:-4px;height:20px;border-left:1.5px dashed #8c3b2e"></div></div></div>'});
 document.getElementById('g').innerHTML=h;
+var op=E.so.e-1,dd=op-TG;
+var bn;
+if(dd>0)bn='<b>Ouverture le '+fl(op)+'</b> : <span class="rdt">'+dd+' jour'+(dd>1?'s':'')+' de retard</span> sur le 1er mai.';
+else if(dd<0)bn='<b>Ouverture le '+fl(op)+'</b> : '+(-dd)+' jour'+(dd<-1?'s':'')+' d\'avance sur le 1er mai.';
+else bn='<b>Ouverture le 1er mai 2027</b> : le calendrier est tenu.';
+bn+='<small>'+(nmv?nmv+' étape'+(nmv>1?'s':'')+' décalée'+(nmv>1?'s':'')+' (les traits pointillés montrent la date prévue).':'Touche une étape, puis décale-la avec les boutons, avec la date, ou en faisant glisser sa barre. Tout ce qui en dépend se décale à droite.')+'</small>';
+var gb=document.getElementById('gb');gb.innerHTML=bn;gb.className='gb'+(dd>0?' bad':'');
+var r=base(sel),x=E[sel];
+var p='<div class="gpt">Étape choisie : <b>'+r.l+'</b></div>';
+p+='<div class="gpr"><label>Début<input type="date" id="gd" value="'+iso(x.s)+'"></label>';
+p+='<div class="gpb"><span>Décaler</span><button class="gbt" data-a="s-7">− 1 sem.</button><button class="gbt" data-a="s-1">− 1 j</button><button class="gbt" data-a="s1">+ 1 j</button><button class="gbt" data-a="s7">+ 1 sem.</button></div>';
+p+='<div class="gpb"><span>Durée</span><button class="gbt" data-a="d-7">− 1 sem.</button><button class="gbt" data-a="d-1">− 1 j</button><button class="gbt" data-a="d1">+ 1 j</button><button class="gbt" data-a="d7">+ 1 sem.</button></div></div>';
+if(x.by&&x.s>r.s+st[sel].sh)p+='<p class="note">Cette étape ne peut pas démarrer avant le '+fl(x.s)+' : elle attend « '+NM[x.by]+' ».</p>';
+p+='<div class="gpb" style="margin-top:10px"><span>Exemples</span><button class="gbt" data-a="x1">Bail signé le 20 déc.</button><button class="gbt" data-a="x2">Devis entreprises : 1 sem. de retard</button><button class="gbt" data-a="x3">Raccordements : 2 sem. de retard</button><button class="gbt rs" data-a="rs">Revenir au calendrier prévu</button></div>';
+document.getElementById('gp').innerHTML=p;
+}
+document.getElementById('gp').addEventListener('click',function(ev){
+var b=ev.target.closest('button');if(!b)return;var a=b.getAttribute('data-a'),r=base(sel);
+if(a==='rs'){rs()}
+else if(a==='x1'){rs();sel='a';st.a.sh=5}
+else if(a==='x2'){rs();sel='p4';st.p4.sh=7}
+else if(a==='x3'){rs();sel='ra';st.ra.du=14}
+else if(a.charAt(0)==='s'){setStart(sel,E[sel].s+parseInt(a.slice(1),10))}
+else if(a.charAt(0)==='d'){addDu(sel,parseInt(a.slice(1),10))}
+render()});
+document.getElementById('gp').addEventListener('change',function(ev){
+if(ev.target.id!=='gd'||!ev.target.value)return;
+var v=ev.target.value.split('-');var n=Math.round((new Date(+v[0],+v[1]-1,+v[2])-B)/864e5);
+setStart(sel,n);render()});
+var gEl=document.getElementById('g'),drag=null;
+gEl.addEventListener('pointerdown',function(ev){
+var rw=ev.target.closest('.rw');if(!rw)return;
+sel=rw.getAttribute('data-id');
+if(ev.target.closest('.br')){var tk=rw.querySelector('.tk');
+drag={id:sel,x:ev.clientX,w:tk.getBoundingClientRect().width,s0:E[sel].s,T:Tn};
+try{gEl.setPointerCapture(ev.pointerId)}catch(e){}}
+render()});
+gEl.addEventListener('pointermove',function(ev){
+if(!drag)return;
+var n=Math.round((ev.clientX-drag.x)/drag.w*drag.T);
+setStart(drag.id,drag.s0+n);render()});
+['pointerup','pointercancel'].forEach(function(t){gEl.addEventListener(t,function(){drag=null})});
+render();
 </script>
 </body></html>

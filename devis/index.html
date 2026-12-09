@@ -156,6 +156,7 @@ table.cmp{font-size:13.5px;table-layout:fixed}table.cmp td:first-child{width:34%
 .ctaw{text-align:center;margin:22px 0 10px}
 .cta{font:inherit;font-size:17px;font-weight:600;background:var(--go);color:var(--ch);border:0;border-radius:999px;padding:17px 34px;cursor:pointer;box-shadow:0 14px 28px -16px rgba(122,92,36,.7)}
 .cta span{margin-left:6px}.cta:hover{background:#d0a96f}
+.nxs{list-style:none;counter-reset:n;margin:0;padding:0}.nxs li{counter-increment:n;position:relative;padding:0 0 16px 44px;margin:0}.nxs li:last-child{padding-bottom:0}.nxs li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ch);color:var(--go);font:600 17px/30px 'Cormorant Garamond',Georgia,serif;text-align:center}.nxs li:not(:last-child)::after{content:'';position:absolute;left:14.5px;top:34px;bottom:4px;width:1px;background:var(--li)}.nxs b{display:block;font-weight:600}.nxs span{display:block;font-size:14px;color:var(--mu)}
 </style></head><body><div class="w">
 
 <header class="hero home" id="hero"><div class="k">NAYISSORIA ADVISORY</div>
@@ -404,7 +405,13 @@ table.cmp{font-size:13.5px;table-layout:fixed}table.cmp td:first-child{width:34%
 <button class="go" id="ac-go" type="button">J'accepte ce devis</button>
 <p class="note" id="ac-msg" role="status"></p>
 <div id="ac-done" hidden></div>
-<p class="note">L'accompagnement se poursuit dès ton accord. Les coordonnées de paiement te sont envoyées ensuite, et ton espace projet s'ouvre au premier paiement.</p>
+<h2>Et ensuite</h2>
+<div class="card"><ol class="nxs">
+<li><b>Tu acceptes</b><span>Ici, en un clic, ou par WhatsApp. Je suis prévenu tout de suite.</span></li>
+<li><b>Je t'envoie les coordonnées de paiement</b><span>Avec la première échéance de 30 %, selon le niveau de suivi que tu as choisi.</span></li>
+<li><b>Ton espace projet s'ouvre dès ce premier paiement</b><span>Un lien privé, visible 24 h sur 24 depuis ton téléphone : calendrier, livrables, avancement, photos du chantier.</span></li>
+<li><b>La phase 1 continue sans attendre</b><span>La fiche « Avant de louer le local » t'est déjà remise, et le point hebdomadaire démarre.</span></li>
+</ol></div>
 </div>
 </section>
 <div class="sig">NAYISSORIA ADVISORY · Abdelhafid Arbi</div>

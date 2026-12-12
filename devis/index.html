@@ -163,7 +163,7 @@ table.cmp{font-size:13.5px;table-layout:fixed}table.cmp td:first-child{width:34%
 <header class="hero home" id="hero"><div class="k">NAYISSORIA ADVISORY</div>
 <div class="hh"><h1>Merci d'avoir choisi NAYISSORIA</h1><p class="hs">pour la continuité de MYIÀ Pâtisserie Marrakech</p><span class="orn"></span></div>
 <h1 class="hd2">Devis d'accompagnement</h1>
-<p class="lead">MYIÀ Pâtisserie · Marrakech<br>Pour Myriam · Riyad, le 9 décembre 2026 · Valable jusqu'au 16 décembre 2026</p></header>
+<p class="lead">MYIÀ Pâtisserie · Marrakech<br>Pour Myriam · Riyad, le 12 décembre 2026 · Valable jusqu'au 19 décembre 2026</p></header>
 
 <nav class="tabs" id="tabs"><button data-t="accueil" class="home">← Accueil</button><button data-t="accompagnement">Accompagnement</button><button data-t="calendrier">Calendrier</button><button data-t="devis">Devis</button></nav>
 <section class="tab" id="t-accueil" data-t="accueil">
@@ -271,7 +271,7 @@ table.cmp{font-size:13.5px;table-layout:fixed}table.cmp td:first-child{width:34%
 </div>
 <p class="note">Après l'ouverture : revues à J+30 (5 juin), J+60 (5 juillet) et J+90 (4 août) si tu prends le suivi.</p></div>
 <div class="card"><div class="lb">Les dates à tenir pour ouvrir le 6 mai</div><ul>
-<li><b>16 décembre :</b> ton accord.</li>
+<li><b>19 décembre :</b> ton accord.</li>
 <li><b>20 décembre :</b> bail signé. Les demandes de raccordement eau et électricité partent le jour même.</li>
 <li><b>20 décembre :</b> phase 1 terminée : marché, benchmark, zonage, faisabilité.</li>
 <li><b>2 janvier :</b> plan d'agencement validé.</li>
@@ -315,7 +315,7 @@ table.cmp{font-size:13.5px;table-layout:fixed}table.cmp td:first-child{width:34%
 <tr class="t"><td>Les 7 phases, tarif normal</td><td>36 000 €</td></tr>
 <tr class="d"><td>Remise : tu prends toutes les phases ensemble</td><td>− 8 000 €</td></tr>
 <tr class="d"><td>Remise : relation personnelle et de confiance</td><td>− 5 000 €</td></tr>
-<tr class="d"><td>Remise : décision avant le 16 décembre</td><td>− 3 000 €</td></tr>
+<tr class="d"><td>Remise : décision avant le 19 décembre</td><td>− 3 000 €</td></tr>
 <tr class="n"><td>Les 7 phases, total net</td><td>20 000 €</td></tr>
 </table>
 <p class="note">Soit l'équivalent de 4 000 € par mois sur 5 mois, payable en trois échéances (voir Paiement). Montants nets, sans TVA.</p></div>
@@ -600,7 +600,7 @@ function wa(name){var t='Salam alaikum Abdelhafid, bon pour accord pour le devis
 document.getElementById('ac-go').addEventListener('click',function(){
 var btn=this,name=document.getElementById('ac-name').value.trim(),msg=document.getElementById('ac-msg'),done=document.getElementById('ac-done');
 calc();btn.disabled=true;msg.className='note';msg.textContent='Envoi en cours…';
-var data={summary:S.lvl+' · '+eur(S.base)+(S.ot?' + options '+eur(S.ot):'')+(S.opts.length?' ('+S.opts.length+' option'+(S.opts.length>1?'s':'')+')':''),level:S.lv,base:S.base,options:S.opts,real_cost:S.reel,options_total:S.ot,payments:[S.p1,S.p2,S.p3],quote:'MYIA-2026-12-09',valid_until:'2026-12-16'};
+var data={summary:S.lvl+' · '+eur(S.base)+(S.ot?' + options '+eur(S.ot):'')+(S.opts.length?' ('+S.opts.length+' option'+(S.opts.length>1?'s':'')+')':''),level:S.lv,base:S.base,options:S.opts,real_cost:S.reel,options_total:S.ot,payments:[S.p1,S.p2,S.p3],quote:'MYIA-2026-12-12',valid_until:'2026-12-19'};
 fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({p_client:'Myriam · MYIÀ Marrakech',p_name:name,p_data:data})})
 .then(function(r){return r.json()}).then(function(j){
 if(j&&j.ok){msg.textContent='';done.hidden=false;done.innerHTML='<b>Merci, c\'est bien reçu.</b>Ton accord est enregistré et je suis prévenu tout de suite. Je reviens vers toi avec les coordonnées de paiement. Tu peux aussi m\'écrire sur WhatsApp, avec ton récapitulatif déjà prêt.<a class="wa" href="'+wa(name)+'" target="_blank" rel="noopener">Écrire à Abdelhafid sur WhatsApp</a>';btn.textContent='Accord envoyé';}

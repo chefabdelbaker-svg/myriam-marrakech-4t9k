@@ -610,5 +610,7 @@ else{throw new Error('x')}
 calc();ready();
 })();
 (function(){var mq=window.matchMedia('(min-width:760px)');function f(){document.querySelectorAll('details[data-d]').forEach(function(d){d.open=mq.matches})}f();if(mq.addEventListener)mq.addEventListener('change',f);document.querySelectorAll('.acc .ph2 .h').forEach(function(h){h.setAttribute('role','button');h.setAttribute('tabindex','0');function t(){h.parentNode.classList.toggle('op')}h.addEventListener('click',t);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})})})();
+(function(){try{if(/[?&]me\b/.test(location.search)||localStorage.getItem('nay_o1'))return;localStorage.setItem('nay_o1','1')}catch(e){if(/[?&]me\b/.test(location.search))return}
+try{fetch('https://dseeuxxfnqqyfxibhtzm.supabase.co/rest/v1/rpc/nay_opened',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_4r9h_23EI_by8mbvN9-Bmg_EGN4giCz'},body:JSON.stringify({p_client:'Myriam · MYIÀ Marrakech'})}).catch(function(){})}catch(e){}})();
 </script>
 </body></html>
